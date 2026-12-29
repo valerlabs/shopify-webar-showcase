@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-29T15:25:23+07:00",
+  "assets": {
+    "aurelia_serum_50ml": {
+      "slug": "aurelia_serum_50ml",
+      "triangles": 28696,
+      "dimensions_m": {
+        "width_x": 0.0363,
+        "depth_y": 0.0361,
+        "height_z": 0.118
+      },
+      "dimensions_cm": {
+        "width": 3.6,
+        "depth": 3.6,
+        "height": 11.8
+      },
+      "glb_bytes": 194720,
+      "glb_mb": 0.186,
+      "glb_within_budget": true,
+      "glb_attempts": 1,
+      "usdz_bytes": 3870436,
+      "usdz_mb": 3.691,
+      "render_device": "OPTIX:NVIDIA GeForce RTX 5070 Ti",
+      "renders": [
+        "aurelia_serum_50ml_hero_45.png",
+        "aurelia_serum_50ml_front_clean.png",
+        "aurelia_serum_50ml_angle_left.png",
+        "aurelia_serum_50ml_detail_top.png",
+        "aurelia_serum_50ml_cutout_png.png"
+      ],
+      "elapsed_s": 9.6
+    },
+    "nordic_coldbrew_330ml": {
+      "slug": "nordic_coldbrew_330ml",
+      "triangles": 24448,
+      "dimensions_m": {
+        "width_x": 0.066,
+        "depth_y": 0.066,
+        "height_z": 0.115
+      },
+      "dimensions_cm": {
+        "width": 6.6,
+        "depth": 6.6,
+        "height": 11.5
+      },
+      "glb_bytes": 184104,
+      "glb_mb": 0.176,
+      "glb_within_budget": true,
+      "glb_attempts": 1,
+      "usdz_bytes": 1938391,
+      "usdz_mb": 1.849,
+      "render_device": "OPTIX:NVIDIA GeForce RTX 5070 Ti",
+      "renders": [
+        "nordic_coldbrew_330ml_hero_45.png",
+        "nordic_coldbrew_330ml_front_clean.png",
+        "nordic_coldbrew_330ml_angle_left.png",
+        "nordic_coldbrew_330ml_detail_top.png",
+        "nordic_coldbrew_330ml_cutout_png.png"
+      ],
+      "elapsed_s": 8.8
+    },
+    "solis_diffuser": {
+      "slug": "solis_diffuser",
+      "triangles": 22368,
+      "dimensions_m": {
+        "width_x": 0.098,
+        "depth_y": 0.098,
+        "height_z": 0.175
+      },
+      "dimensions_cm": {
+        "width": 9.8,
+        "depth": 9.8,
+        "height": 17.5
+      },
+      "glb_bytes": 559796,
+      "glb_mb": 0.534,
+      "glb_within_budget": true,
+      "glb_attempts": 1,
+      "usdz_bytes": 6526785,
+      "usdz_mb": 6.224,
+      "render_device": "OPTIX:NVIDIA GeForce RTX 5070 Ti",
+      "renders": [
+        "solis_diffuser_hero_45.png",
+        "solis_diffuser_front_clean.png",
+        "solis_diffuser_angle_left.png",
+        "solis_diffuser_detail_top.png",
+        "solis_diffuser_cutout_png.png"
+      ],
+      "elapsed_s": 10.7
+    }
+  }
+}
