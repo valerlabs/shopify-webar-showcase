@@ -441,7 +441,8 @@ button:disabled {
 }
 
 .plate-frame img {
-  filter: contrast(1.07) saturate(1.08);
+  width: 100%;
+  height: auto;
 }
 
 .plate-major .plate-frame {

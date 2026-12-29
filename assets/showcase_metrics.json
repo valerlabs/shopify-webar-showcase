@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:25:23+07:00",
+  "generated_at": "2026-12-29T15:53:55+07:00",
   "assets": {
     "aurelia_serum_50ml": {
       "slug": "aurelia_serum_50ml",
@@ -28,7 +28,7 @@
         "aurelia_serum_50ml_detail_top.png",
         "aurelia_serum_50ml_cutout_png.png"
       ],
-      "elapsed_s": 9.6
+      "elapsed_s": 10.0
     },
     "nordic_coldbrew_330ml": {
       "slug": "nordic_coldbrew_330ml",
@@ -57,7 +57,7 @@
         "nordic_coldbrew_330ml_detail_top.png",
         "nordic_coldbrew_330ml_cutout_png.png"
       ],
-      "elapsed_s": 8.8
+      "elapsed_s": 8.2
     },
     "solis_diffuser": {
       "slug": "solis_diffuser",
@@ -76,8 +76,8 @@
       "glb_mb": 0.534,
       "glb_within_budget": true,
       "glb_attempts": 1,
-      "usdz_bytes": 6526785,
-      "usdz_mb": 6.224,
+      "usdz_bytes": 6526914,
+      "usdz_mb": 6.225,
       "render_device": "OPTIX:NVIDIA GeForce RTX 5070 Ti",
       "renders": [
         "solis_diffuser_hero_45.png",
@@ -86,7 +86,7 @@
         "solis_diffuser_detail_top.png",
         "solis_diffuser_cutout_png.png"
       ],
-      "elapsed_s": 10.7
+      "elapsed_s": 9.9
     }
   }
 }
