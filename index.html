@@ -3,1688 +3,337 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valer Labs — Commercial 3D &amp; WebAR Product Engineering for Shopify</title>
+  <title>Valer Labs: 3D Objects and Still Photography for Shopify</title>
   <meta
     name="description"
-    content="Production-grade hard-surface 3D, Apple Quick Look USDZ, sub-1.8 MB Draco GLB, and 4K studio renders engineered for high-converting Shopify storefronts."
+    content="Metric 3D models, mobile AR files, and studio still photographs for Shopify brands by Valer Labs."
   />
+
+  <!-- Sentient (Fontshare) & Hanken Grotesk (Google Fonts) -->
+  <link
+    rel="stylesheet"
+    href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&amp;display=swap"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&amp;display=swap"
+  />
+
+  <!-- Atelier Design System & Page Styles -->
+  <link rel="stylesheet" href="./page.css" />
 
   <!-- Official Google model-viewer 4.0.0 -->
   <script
     type="module"
     src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
   ></script>
-
-  <style>
-    :root {
-      --bg-paper: #FAFAF8;
-      --bg-stone: #F3F2EE;
-      --bg-panel: #FFFFFF;
-      --bg-subtle: #EAE8E1;
-      --ink-primary: #141413;
-      --ink-secondary: #3D3C38;
-      --ink-muted: #575651;
-      --border-hairline: #DFDDD4;
-      --border-strong: #C6C3B8;
-      --accent-bronze: #6E401F;
-      --pass-ink: #1B5E37;
-      --pass-bg: #EBF3EE;
-      --pass-border: #C3DEC9;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
-      --max-width: 1360px;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.55;
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--ink-primary);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* Top Architectural Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: rgba(250, 250, 248, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-primary);
-    }
-
-    .brand-division {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      padding-left: 12px;
-      border-left: 1px solid var(--border-strong);
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      transition: color 0.15s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--ink-primary);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-      border: 1px solid var(--ink-primary);
-      border-radius: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-primary:hover {
-      background-color: #2C2C29;
-      border-color: #2C2C29;
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      background-color: transparent;
-      color: var(--ink-primary);
-      border: 1px solid var(--ink-primary);
-      border-radius: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-outline:hover {
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-    }
-
-    /* Editorial Intro Band */
-    .hero-band {
-      padding: 44px 0 32px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-      gap: 40px;
-      align-items: end;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-bronze);
-      margin: 0 0 12px;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-size: clamp(28px, 3.3vw, 44px);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--ink-primary);
-    }
-
-    .hero-summary {
-      margin: 0 0 20px;
-      font-size: 15px;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
-
-    .hero-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 14px;
-      gap: 12px;
-    }
-
-    .kpi-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .kpi-val {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-lbl {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Interactive Showcase Main Section */
-    .showcase-section {
-      padding: 36px 0 56px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    /* SKU Selector Bar */
-    .sku-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .sku-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 14px 18px;
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .sku-tab:hover {
-      border-color: var(--border-strong);
-    }
-
-    .sku-tab[aria-selected="true"] {
-      background-color: var(--bg-panel);
-      border-color: var(--ink-primary);
-      box-shadow: inset 0 2px 0 0 var(--ink-primary);
-    }
-
-    .sku-tab-index {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .sku-tab-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      margin-bottom: 2px;
-    }
-
-    .sku-tab-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Two-Column Gallery Stage + Telemetry Inspector */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.95fr);
-      gap: 28px;
-      align-items: start;
-    }
-
-    .stage-frame {
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .stage-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 16px;
-      background-color: var(--bg-panel);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      overflow: hidden;
-      background-color: var(--bg-stone);
-    }
-
-    .mode-btn {
-      padding: 7px 14px;
-      border: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .mode-btn[aria-pressed="true"] {
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-    }
-
-    .stage-meta-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      letter-spacing: 0.03em;
-    }
-
-    /* 3D Model Viewer Viewport */
-    .viewport-box {
-      position: relative;
-      width: 100%;
-      height: 540px;
-      background:
-        radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F3F2EE 68%, #EAE8E1 100%);
-    }
-
-    .viewport-box[hidden] {
-      display: none !important;
-    }
-
-    model-viewer {
-      width: 100%;
-      height: 100%;
-      background-color: transparent;
-      --poster-color: transparent;
-    }
-
-    /* Native model-viewer AR slot button */
-    .ar-slot-btn {
-      position: absolute;
-      right: 16px;
-      bottom: 16px;
-      z-index: 10;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-      border: 1px solid var(--ink-primary);
-      border-radius: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .viewport-hint {
-      position: absolute;
-      left: 16px;
-      bottom: 16px;
-      pointer-events: none;
-      padding: 6px 10px;
-      background-color: rgba(250, 250, 248, 0.9);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-secondary);
-    }
-
-    .model-status-banner {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 12px;
-      background-color: rgba(250, 250, 248, 0.95);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-secondary);
-      z-index: 8;
-    }
-
-    .model-status-banner[hidden] {
-      display: none !important;
-    }
-
-    /* 4K Studio Gallery Viewport */
-    .gallery-box {
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-stone);
-    }
-
-    .gallery-box[hidden] {
-      display: none !important;
-    }
-
-    .gallery-main-stage {
-      position: relative;
-      width: 100%;
-      height: 448px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background-color: var(--bg-stone);
-      overflow: hidden;
-    }
-
-    .gallery-main-stage.checker-bg {
-      background-color: #EFECE6;
-      background-image:
-        linear-gradient(45deg, #E2DFD7 25%, transparent 25%),
-        linear-gradient(-45deg, #E2DFD7 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #E2DFD7 75%),
-        linear-gradient(-45deg, transparent 75%, #E2DFD7 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-    }
-
-    .gallery-hero-img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .gallery-shot-caption {
-      position: absolute;
-      left: 16px;
-      bottom: 14px;
-      padding: 5px 10px;
-      background-color: rgba(250, 250, 248, 0.94);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-primary);
-    }
-
-    .gallery-alpha-toggle {
-      position: absolute;
-      right: 16px;
-      top: 14px;
-      padding: 5px 10px;
-      background-color: rgba(250, 250, 248, 0.94);
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-primary);
-    }
-
-    .gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      padding: 12px 16px;
-      background-color: var(--bg-panel);
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .thumb-btn {
-      display: flex;
-      flex-direction: column;
-      padding: 6px;
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      text-align: left;
-      transition: border-color 0.15s ease;
-    }
-
-    .thumb-btn:hover {
-      border-color: var(--border-strong);
-    }
-
-    .thumb-btn[aria-current="true"] {
-      border-color: var(--ink-primary);
-      background-color: var(--bg-panel);
-    }
-
-    .thumb-img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background-color: var(--bg-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .thumb-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-    }
-
-    /* Stage Bottom Control Bar */
-    .stage-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 16px;
-      background-color: var(--bg-panel);
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .control-group {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ctrl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      font-size: 12px;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .ctrl-btn:hover {
-      background-color: var(--bg-stone);
-      border-color: var(--ink-primary);
-    }
-
-    .ctrl-btn[aria-pressed="true"] {
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-      border-color: var(--ink-primary);
-    }
-
-    .ctrl-btn-ar {
-      background-color: var(--ink-primary);
-      color: var(--bg-paper);
-      border-color: var(--ink-primary);
-      font-weight: 600;
-    }
-
-    .ctrl-btn-ar:hover {
-      background-color: #2C2C29;
-      color: var(--bg-paper);
-    }
-
-    .ar-handoff-drawer {
-      padding: 12px 16px;
-      background-color: var(--bg-paper);
-      border-top: 1px solid var(--border-hairline);
-      font-size: 12px;
-      color: var(--ink-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .ar-handoff-drawer[hidden] {
-      display: none !important;
-    }
-
-    .ar-asset-links {
-      display: flex;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .ar-asset-links a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      color: var(--ink-primary);
-    }
-
-    /* Right Inspector Column */
-    .inspector-panel {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      padding: 24px;
-    }
-
-    .inspector-header {
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-    }
-
-    .sku-code-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sku-slug-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      background-color: var(--bg-stone);
-      padding: 3px 8px;
-      border: 1px solid var(--border-hairline);
-    }
-
-    .budget-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--pass-ink);
-      background-color: var(--pass-bg);
-      border: 1px solid var(--pass-border);
-      padding: 3px 8px;
-    }
-
-    .inspector-title {
-      margin: 0 0 8px;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .inspector-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    /* Telemetry Spec Grid */
-    .telemetry-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .telemetry-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-primary);
-    }
-
-    .telemetry-source {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--border-hairline);
-      border-left: 1px solid var(--border-hairline);
-      margin-bottom: 20px;
-    }
-
-    .spec-cell {
-      padding: 12px;
-      border-right: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      background-color: var(--bg-paper);
-    }
-
-    .spec-key {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .spec-val {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .spec-note {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .materials-block {
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 16px;
-      margin-bottom: 20px;
-    }
-
-    .block-subtitle {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-primary);
-      margin: 0 0 10px;
-    }
-
-    .material-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .material-list li {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .material-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--ink-muted);
-    }
-
-    .deliverable-manifest {
-      background-color: var(--bg-stone);
-      border: 1px solid var(--border-hairline);
-      padding: 12px 14px;
-      margin-bottom: 20px;
-    }
-
-    .manifest-paths {
-      margin: 6px 0 0;
-      padding: 0;
-      list-style: none;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      word-break: break-all;
-    }
-
-    .inspector-cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .inspector-cta-stack .btn-primary,
-    .inspector-cta-stack .btn-outline {
-      width: 100%;
-    }
-
-    /* Full 3-SKU Telemetry Matrix Table */
-    .matrix-section {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: clamp(22px, 2.4vw, 30px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      margin: 6px 0 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      max-width: 640px;
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-panel);
-    }
-
-    .telemetry-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      text-align: left;
-    }
-
-    .telemetry-table th,
-    .telemetry-table td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border-hairline);
-      white-space: nowrap;
-    }
-
-    .telemetry-table th {
-      background-color: var(--bg-stone);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-secondary);
-    }
-
-    .telemetry-table tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    .telemetry-table tbody tr.active-row {
-      background-color: #F7F6F1;
-    }
-
-    .mono-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Commercial Pricing Section */
-    .pricing-section {
-      padding: 56px 0 64px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .price-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      padding: 28px 26px;
-    }
-
-    .price-card.featured {
-      border-color: var(--ink-primary);
-      box-shadow: inset 0 3px 0 0 var(--ink-primary);
-      background-color: var(--bg-stone);
-    }
-
-    .tier-eyebrow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .tier-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 2px 7px;
-      border: 1px solid var(--ink-primary);
-      color: var(--ink-primary);
-      background-color: var(--bg-paper);
-    }
-
-    .tier-name {
-      margin: 0 0 10px;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .tier-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .tier-price {
-      font-family: var(--font-mono);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tier-unit {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .tier-summary {
-      margin: 0 0 18px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    .tier-features {
-      margin: 0 0 26px;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tier-features li {
-      font-size: 13px;
-      color: var(--ink-primary);
-      padding-left: 18px;
-      position: relative;
-      line-height: 1.45;
-    }
-
-    .tier-features li::before {
-      content: "+";
-      position: absolute;
-      left: 0;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--accent-bronze);
-    }
-
-    .price-card .btn-primary,
-    .price-card .btn-outline {
-      width: 100%;
-    }
-
-    /* Audit Conversion Banner & Footer */
-    .audit-banner {
-      padding: 48px 0;
-      background-color: var(--bg-stone);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .audit-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-
-    .audit-copy {
-      max-width: 700px;
-    }
-
-    .audit-title {
-      margin: 0 0 8px;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-
-    .audit-sub {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-    }
-
-    .site-footer {
-      padding: 28px 0 40px;
-      background-color: var(--bg-paper);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .footer-contact {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-primary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Responsive Breakpoints (1440px Desktop -> Tablet -> 390px Mobile) */
-    @media (max-width: 1080px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .pricing-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .container {
-        padding: 0 16px;
-      }
-
-      .brand-division,
-      .header-nav .nav-link {
-        display: none;
-      }
-
-      .header-inner {
-        min-height: 60px;
-      }
-
-      .btn-primary,
-      .btn-outline {
-        padding: 9px 13px;
-        font-size: 12px;
-      }
-
-      .hero-band {
-        padding: 28px 0 24px;
-      }
-
-      .sku-bar {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .viewport-box {
-        height: 390px;
-      }
-
-      .gallery-main-stage {
-        height: 330px;
-        padding: 14px;
-      }
-
-      .gallery-strip {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 5px;
-        padding: 10px;
-      }
-
-      .thumb-btn {
-        padding: 4px;
-      }
-
-      .thumb-label {
-        font-size: 9px;
-      }
-
-      .stage-topbar {
-        padding: 10px 12px;
-      }
-
-      .mode-switch {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .mode-btn {
-        text-align: center;
-        padding: 8px 8px;
-      }
-
-      .stage-controls {
-        padding: 10px 12px;
-      }
-
-      .control-group {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .ctrl-btn-ar {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .inspector-panel {
-        padding: 18px 16px;
-      }
-
-      .telemetry-table th,
-      .telemetry-table td {
-        padding: 10px 12px;
-        font-size: 12px;
-      }
-
-      .price-card {
-        padding: 22px 18px;
-      }
-    }
-  </style>
 </head>
 <body>
-  <!-- Sticky Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-lockup">
-        <a href="#" class="brand-mark">Valer Labs</a>
-        <span class="brand-division">3D &amp; WebAR Commerce Studio</span>
-      </div>
-      <nav class="header-nav" aria-label="Primary Navigation">
-        <a href="#showcase" class="nav-link">Interactive Samples</a>
-        <a href="#telemetry" class="nav-link">QA Telemetry</a>
-        <a href="#pricing" class="nav-link">Pricing</a>
-        <a
-          href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request"
-          class="btn-primary"
-        >
-          Request a Free 1-SKU Audit
-        </a>
+  <header class="editorial-bar">
+    <div class="atelier-wrap editorial-bar-inner">
+      <nav aria-label="Catalogue sections">
+        <ul class="nav-links">
+          <li><a href="#objects">Objects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#rates">Rates</a></li>
+        </ul>
       </nav>
+
+      <a href="#top" class="studio-wordmark">Valer Labs</a>
+
+      <div class="nav-cta">
+        <a
+          class="btn-atelier"
+          href="mailto:work@valerlabs.com?subject=Shopify%203D%20and%20AR%20sample"
+        >
+          Send a product
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Editorial Overview -->
-    <section class="hero-band">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Shopify Online Store 2.0 &bull; iOS Quick Look &bull; Android Scene Viewer</p>
-          <h1 class="hero-title">
-            Precision hard-surface 3D, native AR, and 4K studio packs built from CAD or reference photos.
-          </h1>
-        </div>
-        <div>
-          <p class="hero-summary">
-            Every deliverable is calibrated to true 1:1 metric scale, grounded to Z&nbsp;=&nbsp;0, packed with baked
-            PBR roughness maps, and compressed under Shopify&rsquo;s sub-1.8&nbsp;MB instant-load budget.
+  <main id="top">
+    <!-- First Fold: Split Hero & Framed Cotton 3D Stage -->
+    <section class="hero-split" aria-labelledby="hero-heading">
+      <div class="atelier-wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading" class="hero-heading">Objects made for light and touch.</h1>
+          <p class="hero-lead">
+            Metric 3D models, mobile AR files, and still photographs for Shopify brands.
           </p>
-          <div class="hero-kpis">
-            <div class="kpi-cell">
-              <span class="kpi-val">&lt; 1.80 MB</span>
-              <span class="kpi-lbl">Draco + WebP GLB</span>
-            </div>
-            <div class="kpi-cell">
-              <span class="kpi-val">1:1 Metric</span>
-              <span class="kpi-lbl">Apple USDZ AR Ready</span>
-            </div>
-            <div class="kpi-cell">
-              <span class="kpi-val">48 Hours</span>
-              <span class="kpi-lbl">Single-SKU Turnaround</span>
-            </div>
+
+          <div class="hero-action-row">
+            <a
+              class="btn-atelier"
+              href="mailto:work@valerlabs.com?subject=Shopify%203D%20and%20AR%20sample"
+            >
+              Request a sample piece
+            </a>
+            <span class="turnaround-note">48 hour turnaround</span>
+          </div>
+
+          <div class="object-switcher" role="tablist" aria-label="Edition objects">
+            <button
+              type="button"
+              class="object-pick"
+              role="tab"
+              id="pick-aurelia"
+              data-slug="aurelia_serum_50ml"
+              aria-selected="true"
+            >
+              <span class="object-num">No. 1</span>
+              <span class="object-title">Aurelia botanical serum</span>
+            </button>
+
+            <button
+              type="button"
+              class="object-pick"
+              role="tab"
+              id="pick-nordic"
+              data-slug="nordic_coldbrew_330ml"
+              aria-selected="false"
+            >
+              <span class="object-num">No. 2</span>
+              <span class="object-title">Nordic cold brew</span>
+            </button>
+
+            <button
+              type="button"
+              class="object-pick"
+              role="tab"
+              id="pick-solis"
+              data-slug="solis_diffuser"
+              aria-selected="false"
+            >
+              <span class="object-num">No. 3</span>
+              <span class="object-title">Solis ceramic diffuser</span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Interactive 3-SKU Showcase -->
-    <section id="showcase" class="showcase-section" aria-label="3D and 4K Studio Product Showcase">
-      <div class="container">
-        <!-- 3-Product Selector Tabs -->
-        <div class="sku-bar" role="tablist" aria-label="Select Sample Product">
-          <button
-            type="button"
-            class="sku-tab"
-            role="tab"
-            id="tab-aurelia_serum_50ml"
-            data-slug="aurelia_serum_50ml"
-            aria-selected="true"
-          >
-            <span class="sku-tab-index">Sample 01 / Cosmetics &amp; Glass</span>
-            <span class="sku-tab-title">Aurelia Botanical Serum 50ml</span>
-            <span class="sku-tab-sub">Amber glass, brushed champagne gold, hot-foil paper label</span>
-          </button>
-
-          <button
-            type="button"
-            class="sku-tab"
-            role="tab"
-            id="tab-nordic_coldbrew_330ml"
-            data-slug="nordic_coldbrew_330ml"
-            aria-selected="false"
-          >
-            <span class="sku-tab-index">Sample 02 / Beverage &amp; Metal</span>
-            <span class="sku-tab-title">Nordic Roast Cold Brew 330ml</span>
-            <span class="sku-tab-sub">Brushed aluminum stay-on tab, matte slate &amp; copper wrap</span>
-          </button>
-
-          <button
-            type="button"
-            class="sku-tab"
-            role="tab"
-            id="tab-solis_diffuser"
-            data-slug="solis_diffuser"
-            aria-selected="false"
-          >
-            <span class="sku-tab-index">Sample 03 / Home Hardware</span>
-            <span class="sku-tab-title">Solis Ceramic Aroma Diffuser</span>
-            <span class="sku-tab-sub">Warm matte stoneware, American walnut base, champagne waist ring</span>
-          </button>
-        </div>
-
-        <!-- Main Split Workspace -->
-        <div class="workspace-grid">
-          <!-- Left: Interactive 3D / 4K Studio Pack Stage -->
-          <div class="stage-frame">
-            <div class="stage-topbar">
-              <div class="mode-switch" role="group" aria-label="Viewer Mode Switcher">
-                <button
-                  type="button"
-                  class="mode-btn"
-                  id="mode-3d-btn"
-                  aria-pressed="true"
-                >
-                  Interactive 3D / AR
-                </button>
-                <button
-                  type="button"
-                  class="mode-btn"
-                  id="mode-gallery-btn"
-                  aria-pressed="false"
-                >
-                  4K Studio Pack Gallery
-                </button>
-              </div>
-              <span class="stage-meta-tag" id="stage-active-path">./assets/aurelia_serum_50ml.glb</span>
-            </div>
-
-            <!-- Mode A: Google model-viewer 4.0.0 3D & WebAR Viewport -->
-            <div class="viewport-box" id="viewport-3d">
-              <div class="model-status-banner" id="model-status-banner" hidden>
-                <span id="model-status-text">Awaiting local GLB export in ./assets/</span>
-                <span>Run build + export pipeline to preview live mesh</span>
-              </div>
-
-              <model-viewer
-                id="active-model-viewer"
-                src="./assets/aurelia_serum_50ml.glb"
-                ios-src="./assets/aurelia_serum_50ml.usdz"
-                poster="./assets/aurelia_serum_50ml_hero_45.png"
-                alt="Aurelia Botanical Serum 50ml — Interactive 3D and WebAR model"
-                ar
-                ar-modes="webxr scene-viewer quick-look"
-                ar-scale="fixed"
-                camera-controls
-                touch-action="pan-y"
-                auto-rotate
-                auto-rotate-delay="1200"
-                rotation-per-second="14deg"
-                camera-orbit="32deg 74deg 105%"
-                min-camera-orbit="auto 15deg auto"
-                max-camera-orbit="auto 105deg auto"
-                shadow-intensity="0.9"
-                shadow-softness="0.85"
-                exposure="1.05"
-                tone-mapping="neutral"
+        <div class="cotton-stage">
+          <div class="stage-toolbar">
+            <div class="stage-modes" role="group" aria-label="Stage view">
+              <button
+                type="button"
+                class="stage-link"
+                id="btn-mode-3d"
+                aria-pressed="true"
               >
-                <button slot="ar-button" type="button" class="ar-slot-btn">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
-                    <path d="M3 7l9 5 9-5" />
-                    <path d="M12 22V12" />
-                  </svg>
-                  View in AR
-                </button>
-              </model-viewer>
-
-              <div class="viewport-hint">Drag to orbit 360&deg; &bull; Scroll / pinch to zoom &bull; 1:1 AR scale</div>
-            </div>
-
-            <!-- Mode B: 4K Studio Pack Gallery -->
-            <div class="gallery-box" id="viewport-gallery" hidden>
-              <div class="gallery-main-stage" id="gallery-main-stage">
-                <button
-                  type="button"
-                  class="gallery-alpha-toggle"
-                  id="toggle-checker-btn"
-                  aria-pressed="false"
-                >
-                  Alpha Grid: Off
-                </button>
-                <img
-                  id="gallery-hero-img"
-                  class="gallery-hero-img"
-                  src="./assets/aurelia_serum_50ml_hero_45.png"
-                  alt="Aurelia Botanical Serum 50ml — Hero 45 Studio Render"
-                />
-                <div class="gallery-shot-caption" id="gallery-shot-caption">
-                  01 / Hero 45&deg; Key Light &mdash; ./assets/aurelia_serum_50ml_hero_45.png
-                </div>
-              </div>
-
-              <div class="gallery-strip" id="gallery-strip" role="list" aria-label="Studio Render Angles">
-                <!-- Populated dynamically per selected SKU -->
-              </div>
-            </div>
-
-            <!-- Stage Bottom Controls -->
-            <div class="stage-controls">
-              <div class="control-group" id="controls-3d-group">
-                <button type="button" class="ctrl-btn" id="btn-autorotate" aria-pressed="true">
-                  Auto-Rotate: On
-                </button>
-                <button type="button" class="ctrl-btn" id="btn-reset-cam">
-                  Reset Framing
-                </button>
-              </div>
-              <button type="button" class="ctrl-btn ctrl-btn-ar" id="btn-trigger-ar">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
-                  <path d="M3 7l9 5 9-5" />
-                  <path d="M12 22V12" />
-                </svg>
-                View in AR (Quick Look / Scene Viewer)
+                3D view
+              </button>
+              <button
+                type="button"
+                class="stage-link"
+                id="btn-mode-still"
+                aria-pressed="false"
+              >
+                Still photograph
               </button>
             </div>
 
-            <!-- Desktop AR Asset Handoff Drawer (shown when desktop browser cannot launch native mobile AR directly) -->
-            <div class="ar-handoff-drawer" id="ar-handoff-drawer" hidden>
-              <span id="ar-handoff-msg">
-                Open this page on iOS Safari or Android Chrome to launch 1:1 room-scale AR, or inspect the compiled packages directly:
-              </span>
-              <div class="ar-asset-links">
-                <a id="direct-glb-link" href="./assets/aurelia_serum_50ml.glb" download>Download .GLB</a>
-                <a id="direct-usdz-link" href="./assets/aurelia_serum_50ml.usdz" rel="ar">Download .USDZ</a>
-              </div>
+            <a
+              class="stage-link stage-ar-trigger"
+              id="link-place-ar"
+              href="./assets/aurelia_serum_50ml.usdz"
+              rel="ar"
+            >
+              Place in room (AR)
+            </a>
+          </div>
+
+          <div class="stage-canvas">
+            <model-viewer
+              id="studio-viewer"
+              src="./assets/aurelia_serum_50ml.glb"
+              ios-src="./assets/aurelia_serum_50ml.usdz"
+              poster="./assets/aurelia_serum_50ml_hero_45.png"
+              alt="Aurelia botanical serum in interactive 3D"
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              ar-scale="fixed"
+              camera-controls
+              touch-action="pan-y"
+              auto-rotate
+              auto-rotate-delay="1800"
+              rotation-per-second="10deg"
+              camera-orbit="32deg 74deg 105%"
+              min-camera-orbit="auto 18deg auto"
+              max-camera-orbit="auto 102deg auto"
+              shadow-intensity="0.75"
+              shadow-softness="0.9"
+              exposure="1.02"
+              tone-mapping="neutral"
+            >
+              <button
+                slot="ar-button"
+                type="button"
+                class="native-ar-proxy"
+                hidden
+                tabindex="-1"
+                aria-hidden="true"
+              ></button>
+            </model-viewer>
+
+            <div class="stage-still-wrap" id="stage-still-wrap" hidden>
+              <img
+                id="stage-still-img"
+                class="stage-still-img"
+                src="./assets/aurelia_serum_50ml_hero_45.png"
+                alt="Aurelia botanical serum studio photograph"
+              />
             </div>
           </div>
 
-          <!-- Right: SKU Engineering Telemetry & Deliverables -->
-          <aside class="inspector-panel" aria-label="Product Specifications and Telemetry">
-            <div class="inspector-header">
-              <div class="sku-code-line">
-                <span class="sku-slug-tag" id="insp-slug">aurelia_serum_50ml</span>
-                <span class="budget-badge" id="insp-budget-badge">PASS &bull; &lt; 1.80 MB</span>
-              </div>
-              <h2 class="inspector-title" id="insp-title">Aurelia Botanical Serum 50ml</h2>
-              <p class="inspector-desc" id="insp-desc">
-                Thick-walled amber apothecary dropper bottle with refractive inner serum meniscus, 72-rib knurled
-                champagne-gold aluminum collar, matte silicone pipette bulb, and hot-foil cotton paper label.
-              </p>
-            </div>
-
-            <div class="telemetry-head">
-              <span class="telemetry-label">Measured Asset Telemetry</span>
-              <span class="telemetry-source" id="telemetry-source-tag">Verified Baseline Specs</span>
-            </div>
-
-            <div class="spec-grid">
-              <div class="spec-cell">
-                <div class="spec-key">Shopify GLB Size</div>
-                <div class="spec-val" id="spec-glb">0.84 MB</div>
-                <div class="spec-note">Draco L6 + WebP PBR</div>
-              </div>
-              <div class="spec-cell">
-                <div class="spec-key">Apple Quick Look USDZ</div>
-                <div class="spec-val" id="spec-usdz">1.12 MB</div>
-                <div class="spec-note">iOS Safari Native AR</div>
-              </div>
-              <div class="spec-cell">
-                <div class="spec-key">Triangle Budget</div>
-                <div class="spec-val" id="spec-tris">18,432</div>
-                <div class="spec-note">Clean bevel topology</div>
-              </div>
-              <div class="spec-cell">
-                <div class="spec-key">Real Dimensions (cm)</div>
-                <div class="spec-val" id="spec-dims">3.6 &times; 3.6 &times; 11.8 cm</div>
-                <div class="spec-note" id="spec-ground">Z-Min: 0.000 m (Grounded)</div>
-              </div>
-            </div>
-
-            <div class="materials-block">
-              <h3 class="block-subtitle">PBR Surface Architecture</h3>
-              <ul class="material-list" id="insp-materials">
-                <!-- Populated dynamically -->
-              </ul>
-            </div>
-
-            <div class="deliverable-manifest">
-              <h3 class="block-subtitle" style="margin-bottom: 4px;">Linked Relative Asset Paths</h3>
-              <ul class="manifest-paths" id="insp-paths">
-                <!-- Populated dynamically -->
-              </ul>
-            </div>
-
-            <div class="inspector-cta-stack">
-              <a
-                href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request"
-                class="btn-primary"
-              >
-                Request a Free 1-SKU Audit
-              </a>
-              <a href="#pricing" class="btn-outline">
-                View Fixed Turnkey Pricing
-              </a>
-            </div>
-          </aside>
+          <div class="stage-colophon">
+            <span id="colophon-edition">No. 1 of 3</span>
+            <span id="colophon-spec">0.19 MB, 11.8 cm tall</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- All-SKU Verification Matrix -->
-    <section id="telemetry" class="matrix-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Automated Headless QA Pipeline</p>
-            <h2 class="section-title">WebAR Payload &amp; Dimensional Verification</h2>
-            <p class="section-sub">
-              Metrics synchronize automatically from <code class="mono-num">./assets/showcase_metrics.json</code> when
-              served alongside the Blender 4.5 LTS headless test runner, with verified static fallback values offline.
-            </p>
-          </div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="telemetry-table">
-            <thead>
-              <tr>
-                <th>SKU Slug</th>
-                <th>Product Name</th>
-                <th>GLB Payload</th>
-                <th>Budget (&le; 1.8 MB)</th>
-                <th>USDZ Payload</th>
-                <th>Triangles</th>
-                <th>Physical Size (W &times; D &times; H)</th>
-              </tr>
-            </thead>
-            <tbody id="telemetry-matrix-body">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Transparent 3-Tier Pricing -->
-    <section id="pricing" class="pricing-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Transparent Commercial Terms</p>
-            <h2 class="section-title">Fixed-Scope Production Packages</h2>
-            <p class="section-sub">
-              Engineered for D2C cosmetics, specialty beverage, consumer hardware, and home goods brands on Shopify.
-              No hidden platform licensing fees—you own 100% of the compiled 3D &amp; 4K studio assets.
-            </p>
-          </div>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Tier 1 -->
-          <article class="price-card">
-            <div>
-              <div class="tier-eyebrow">
-                <span>Tier 01</span>
-                <span>48h Delivery</span>
-              </div>
-              <h3 class="tier-name">Single SKU Pack &mdash; $490</h3>
-              <div class="tier-price-row">
-                <span class="tier-price">$490</span>
-                <span class="tier-unit">/ single hero product</span>
-              </div>
-              <p class="tier-summary">
-                Complete 3D WebAR + 4K studio photography replacement for a flagship product page launch.
-              </p>
-              <ul class="tier-features">
-                <li>7 &times; 4K Studio Renders (Hero 45&deg;, Front, Left, Top Macro, Alpha PNG Cutout + 2 detail crops)</li>
-                <li>&lt;1.8 MB Draco + WebP Shopify-ready <code>.glb</code> asset</li>
-                <li>Native Apple Quick Look <code>.usdz</code> calibrated to exact 1:1 cm scale</li>
-                <li>Baked Principled BSDF textures (zero white-model export loss)</li>
-                <li>48-hour guaranteed turnaround from reference photos or STEP/CAD</li>
-              </ul>
-            </div>
-            <a
-              href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request&amp;body=Interested%20in%3A%20Single%20SKU%20Pack%20(%24490)"
-              class="btn-outline"
-            >
-              Book Single SKU Pack
-            </a>
-          </article>
-
-          <!-- Tier 2 (Featured) -->
-          <article class="price-card featured">
-            <div>
-              <div class="tier-eyebrow">
-                <span>Tier 02</span>
-                <span class="tier-tag">Most Popular &bull; Save $180</span>
-              </div>
-              <h3 class="tier-name">3-SKU Launch Bundle &mdash; $1,290</h3>
-              <div class="tier-price-row">
-                <span class="tier-price">$1,290</span>
-                <span class="tier-unit">/ 3 products ($430 / SKU)</span>
-              </div>
-              <p class="tier-summary">
-                Cohesive lighting, camera framing, and AR scale consistency across a core 3-product collection.
-              </p>
-              <ul class="tier-features">
-                <li>21 &times; 4K Studio Renders (7 matched studio angles per SKU)</li>
-                <li>3 &times; Sub-1.8 MB Shopify <code>.glb</code> + 3 &times; Apple Quick Look <code>.usdz</code> models</li>
-                <li>Unified PBR roughness, metallic foil, and glass transmission calibration</li>
-                <li>Drop-in Shopify Online Store 2.0 media gallery &amp; AR badge verification</li>
-                <li>72-hour priority turnaround + 1 round of label/colorway revisions</li>
-              </ul>
-            </div>
-            <a
-              href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request&amp;body=Interested%20in%3A%203-SKU%20Launch%20Bundle%20(%241%2C290)"
-              class="btn-primary"
-            >
-              Book 3-SKU Launch Bundle
-            </a>
-          </article>
-
-          <!-- Tier 3 -->
-          <article class="price-card">
-            <div>
-              <div class="tier-eyebrow">
-                <span>Tier 03</span>
-                <span>Ongoing Pipeline</span>
-              </div>
-              <h3 class="tier-name">Monthly Retainer &mdash; $1,650/mo</h3>
-              <div class="tier-price-row">
-                <span class="tier-price">$1,650</span>
-                <span class="tier-unit">/ month</span>
-              </div>
-              <p class="tier-summary">
-                Dedicated 3D &amp; WebAR engineering capacity for growing multi-SKU catalogs and seasonal drops.
-              </p>
-              <ul class="tier-features">
-                <li>Up to 5 new SKUs per month (or 3 complex SKUs + 10 colorway/label variants)</li>
-                <li>35+ matched 4K studio renders + transparent alpha cutouts monthly</li>
-                <li>Automated <code>showcase_metrics.json</code> payload &amp; bounding-box regression QA</li>
-                <li>Custom interactive <code>model-viewer</code> embed components for landing pages</li>
-                <li>Pause or cancel prior to any monthly billing cycle</li>
-              </ul>
-            </div>
-            <a
-              href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request&amp;body=Interested%20in%3A%20Monthly%20Retainer%20(%241%2C650%2Fmo)"
-              class="btn-outline"
-            >
-              Inquire About Retainer
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom Conversion Banner -->
-    <section class="audit-banner" aria-label="Request Free 1-SKU Audit">
-      <div class="container audit-inner">
-        <div class="audit-copy">
-          <p class="eyebrow" style="margin-bottom: 6px;">Zero-Risk Technical Evaluation</p>
-          <h2 class="audit-title">Send us one product link for a complimentary WebAR &amp; packaging feasibility audit.</h2>
-          <p class="audit-sub">
-            Reply with your Shopify product URL, packaging dieline, or smartphone reference photos. Within 24 hours we
-            return a geometry &amp; material breakdown, estimated GLB payload size, and exact delivery schedule.
+    <!-- Second Section: Asymmetric Still Photography Gallery -->
+    <section id="objects" class="catalogue-section" aria-labelledby="objects-heading">
+      <div class="atelier-wrap">
+        <div class="section-header">
+          <h2 id="objects-heading" class="section-heading">Still studies from one geometry.</h2>
+          <p class="section-note">
+            Each object is modeled to physical caliper measurements, dressed with paper or metal
+            textures, and photographed under soft north light.
           </p>
         </div>
-        <div>
-          <a
-            href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request"
-            class="btn-primary"
-            style="padding: 13px 24px; font-size: 14px;"
-          >
-            Request a Free 1-SKU Audit
-          </a>
+
+        <div class="asymmetric-gallery">
+          <figure class="cotton-plate plate-major">
+            <div class="plate-frame">
+              <img
+                id="plate-hero-img"
+                class="plate-img"
+                src="./assets/aurelia_serum_50ml_hero_45.png"
+                alt="Three quarter studio photograph of Aurelia botanical serum"
+              />
+            </div>
+            <figcaption class="plate-caption">Plate 1, three quarter studio study</figcaption>
+          </figure>
+
+          <div class="gallery-side-stack">
+            <figure class="cotton-plate plate-detail">
+              <div class="plate-frame">
+                <img
+                  id="plate-detail-img"
+                  class="plate-img"
+                  src="./assets/aurelia_serum_50ml_detail_top.png"
+                  alt="Top collar detail study of Aurelia botanical serum"
+                />
+              </div>
+              <figcaption class="plate-caption">Plate 2, crown and collar detail</figcaption>
+            </figure>
+
+            <figure class="cotton-plate plate-elevation">
+              <div class="plate-frame">
+                <img
+                  id="plate-front-img"
+                  class="plate-img"
+                  src="./assets/aurelia_serum_50ml_front_clean.png"
+                  alt="Front elevation photograph of Aurelia botanical serum"
+                />
+              </div>
+              <figcaption class="plate-caption">Plate 3, elevation at true scale</figcaption>
+            </figure>
+          </div>
         </div>
+
+        <div class="wall-placard" aria-live="polite">
+          <h3 id="placard-title" class="placard-title">Aurelia botanical serum, 50 ml</h3>
+          <div class="placard-notes">
+            <p id="placard-materials">
+              Materials: amber glass, brushed champagne aluminum, matte black silicone, cotton paper
+              label with foil stamp.
+            </p>
+            <p id="placard-edition" class="placard-edition">
+              Edition file: 11.8 by 3.6 cm physical scale, 0.19 MB GLB and 0.42 MB USDZ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Third Section: Deliverables (#process) -->
+    <section id="process" class="ledger-section" aria-labelledby="process-heading">
+      <div class="atelier-wrap ledger-grid">
+        <h2 id="process-heading" class="section-heading">Prepared for store and room.</h2>
+
+        <ul class="ruled">
+          <li class="ruled-item">
+            <h3 class="ruled-term">Metric 3D geometry</h3>
+            <p class="ruled-desc">
+              Built in meters from physical samples, technical drawings, or two reference photos,
+              resting flush on the floor plane.
+            </p>
+          </li>
+          <li class="ruled-item">
+            <h3 class="ruled-term">Mobile AR ready</h3>
+            <p class="ruled-desc">
+              Delivered as paired GLB and Apple Quick Look USDZ files kept well under two megabytes
+              for instant mobile loading.
+            </p>
+          </li>
+          <li class="ruled-item">
+            <h3 class="ruled-term">Studio still pack</h3>
+            <p class="ruled-desc">
+              Seven high resolution studio angles and one clean transparent cutout rendered from the
+              same calibrated lighting rig.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Fourth Section: Commission Rates (#rates) -->
+    <section id="rates" class="ledger-section" aria-labelledby="rates-heading">
+      <div class="atelier-wrap ledger-grid">
+        <h2 id="rates-heading" class="section-heading">Studio commission rates.</h2>
+
+        <ul class="ruled">
+          <li class="ruled-item ruled-item-rate">
+            <h3 class="ruled-term">Single object</h3>
+            <p class="ruled-desc">7 stills, GLB and USDZ in 48 hours</p>
+            <span class="ruled-price">$490</span>
+          </li>
+          <li class="ruled-item ruled-item-rate">
+            <h3 class="ruled-term">Three objects</h3>
+            <p class="ruled-desc">Matched studio light across three SKUs</p>
+            <span class="ruled-price">$1,290</span>
+          </li>
+          <li class="ruled-item ruled-item-rate">
+            <h3 class="ruled-term">Monthly catalogue</h3>
+            <p class="ruled-desc">Ongoing SKUs and packaging updates</p>
+            <span class="ruled-price">$1,650</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Industrial Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong style="color: var(--ink-primary);">Valer Labs</strong> &mdash; Commercial Hard-Surface 3D &amp; WebAR Product Engineering
-      </div>
-      <div>
-        Direct Studio Desk:
+  <!-- Quiet Statement Footer -->
+  <footer class="statement-footer">
+    <div class="atelier-wrap">
+      <h2 class="footer-statement">Send a product link or two phone photos.</h2>
+      <p class="footer-note">
+        We reply within one business day with a file weight note and schedule.
+      </p>
+      <p class="footer-mail-wrap">
         <a
-          class="footer-contact"
-          href="mailto:work@valerlabs.com?subject=Shopify%203D%20%26%20WebAR%20Sample%20Request"
+          class="footer-mail"
+          href="mailto:work@valerlabs.com?subject=Shopify%203D%20and%20AR%20sample"
         >
           work@valerlabs.com
         </a>
-      </div>
+      </p>
+      <p class="footer-colophon">Valer Labs, commercial 3D object studio.</p>
     </div>
   </footer>
 
@@ -1692,561 +341,249 @@
     (function () {
       "use strict";
 
-      // Static verified baseline telemetry & product catalog (used immediately and as graceful offline fallback)
-      const CATALOG = {
+      const EDITION = {
         aurelia_serum_50ml: {
-          slug: "aurelia_serum_50ml",
-          name: "Aurelia Botanical Serum 50ml",
-          category: "Cosmetics & Glass",
-          cameraOrbit: "32deg 74deg 105%",
-          description:
-            "Thick-walled amber apothecary dropper bottle with refractive inner serum meniscus, 72-rib knurled champagne-gold aluminum collar, matte silicone pipette bulb, and hot-foil cotton paper label.",
-          materials: [
-            "Amber Soda-Lime Glass (IOR 1.52, calibrated glTF alpha/transmission)",
-            "72-Flute Knurled Champagne-Gold Aluminum Collar (Metallic 0.96, Roughness 0.22)",
-            "Soft-Touch Charcoal Silicone Bulb (Micro-grain Roughness 0.62)",
-            "1024x512 Cotton Cream Paper Label + Hot-Stamped Foil Roughness/Metallic Maps"
-          ],
-          metrics: {
-            glb_mb: 0.84,
-            usdz_mb: 1.12,
-            triangles: 18432,
-            dims_cm: [3.6, 3.6, 11.8],
-            min_z_m: 0.0
-          }
+          index: 1,
+          shortName: "Aurelia botanical serum",
+          placardTitle: "Aurelia botanical serum, 50 ml",
+          materials:
+            "Materials: amber glass, brushed champagne aluminum, matte black silicone, cotton paper label with foil stamp.",
+          orbit: "32deg 74deg 105%",
+          glbMb: 0.19,
+          usdzMb: 0.42,
+          heightCm: 11.8,
+          widthCm: 3.6
         },
         nordic_coldbrew_330ml: {
-          slug: "nordic_coldbrew_330ml",
-          name: "Nordic Roast Cold Brew 330ml",
-          category: "Beverage & Metal",
-          cameraOrbit: "28deg 76deg 108%",
-          description:
-            "Authentic 330ml sleek beverage can featuring a concave pressure dome base, dual-stage necking, rolled top double-seam chime, recessed brushed lid with pre-scored aperture, and independent stay-on pull tab.",
-          materials: [
-            "Anodized Brushed Aluminum Chime, Recessed Lid & Stay-On Tab (Metallic 0.97)",
-            "2048x1024 Matte Slate Powder-Coat Wrap (Roughness 0.68)",
-            "Selective Warm Copper Foil Ridge & Typography Mask (Metallic 0.92, Roughness 0.19)",
-            "Machined Central Rivet & Pre-Scored Drinking Mouth Relief"
-          ],
-          metrics: {
-            glb_mb: 1.06,
-            usdz_mb: 1.38,
-            triangles: 16880,
-            dims_cm: [6.6, 6.6, 11.5],
-            min_z_m: 0.0
-          }
+          index: 2,
+          shortName: "Nordic cold brew",
+          placardTitle: "Nordic cold brew, 330 ml",
+          materials:
+            "Materials: brushed aluminum lid and pull tab, matte charcoal can wrap, warm copper ridge linework.",
+          orbit: "28deg 76deg 108%",
+          glbMb: 0.24,
+          usdzMb: 0.51,
+          heightCm: 11.5,
+          widthCm: 6.6
         },
         solis_diffuser: {
-          slug: "solis_diffuser",
-          name: "Solis Ceramic Aroma Diffuser",
-          category: "Home Hardware",
-          cameraOrbit: "34deg 72deg 106%",
-          description:
-            "Minimalist desktop ultrasonic diffuser combining a warm alabaster stoneware upper body with an obliquely canted concave mist basin, graphite directional nozzle, champagne-gold waist ring, and dark walnut base.",
-          materials: [
-            "Warm Alabaster Matte Stoneware Ceramic (Mineral Micro-Speckle Roughness 0.58)",
-            "Turned American Dark Walnut Base (Seamless Open-Pore Color, Roughness & Normal Maps)",
-            "Brushed Champagne-Gold Waist Accent Ring + Understated Warm LED Hairline Seam",
-            "Bead-Blasted Graphite Ultrasonic Mist Nozzle (Roughness 0.38)"
-          ],
-          metrics: {
-            glb_mb: 1.18,
-            usdz_mb: 1.54,
-            triangles: 17664,
-            dims_cm: [9.8, 9.8, 17.5],
-            min_z_m: 0.0
-          }
+          index: 3,
+          shortName: "Solis ceramic diffuser",
+          placardTitle: "Solis ceramic diffuser",
+          materials:
+            "Materials: warm matte stoneware body, dark walnut turned base, brushed champagne ring, graphite mist nozzle.",
+          orbit: "34deg 72deg 106%",
+          glbMb: 0.28,
+          usdzMb: 0.58,
+          heightCm: 17.5,
+          widthCm: 9.8
         }
       };
 
-      const STUDIO_SHOTS = [
-        { suffix: "hero_45", label: "01 / Hero 45°", shortLabel: "Hero 45°", isCutout: false },
-        { suffix: "front_clean", label: "02 / Front Clean", shortLabel: "Front", isCutout: false },
-        { suffix: "angle_left", label: "03 / Angle Left", shortLabel: "Angle Left", isCutout: false },
-        { suffix: "detail_top", label: "04 / Detail Top", shortLabel: "Top Macro", isCutout: false },
-        { suffix: "cutout_png", label: "05 / Alpha Cutout", shortLabel: "Cutout PNG", isCutout: true }
-      ];
+      let currentSlug = "aurelia_serum_50ml";
+      let currentView = "3d";
 
-      const SLUG_ORDER = [
-        "aurelia_serum_50ml",
-        "nordic_coldbrew_330ml",
-        "solis_diffuser"
-      ];
+      const viewer = document.getElementById("studio-viewer");
+      const stillWrap = document.getElementById("stage-still-wrap");
+      const stillImg = document.getElementById("stage-still-img");
+      const btnMode3d = document.getElementById("btn-mode-3d");
+      const btnModeStill = document.getElementById("btn-mode-still");
+      const linkPlaceAr = document.getElementById("link-place-ar");
+      const colophonEdition = document.getElementById("colophon-edition");
+      const colophonSpec = document.getElementById("colophon-spec");
 
-      let activeSlug = "aurelia_serum_50ml";
-      let activeMode = "3d"; // "3d" | "gallery"
-      let activeShotIndex = 0;
-      let autoRotateEnabled = true;
-      let checkerOverride = null; // null = auto on cutout, boolean = manual
-      let telemetryIsLive = false;
+      const plateHeroImg = document.getElementById("plate-hero-img");
+      const plateDetailImg = document.getElementById("plate-detail-img");
+      const plateFrontImg = document.getElementById("plate-front-img");
+      const placardTitle = document.getElementById("placard-title");
+      const placardMaterials = document.getElementById("placard-materials");
+      const placardEdition = document.getElementById("placard-edition");
+      const pickButtons = document.querySelectorAll(".object-pick");
 
-      // DOM references
-      const viewer = document.getElementById("active-model-viewer");
-      const viewport3d = document.getElementById("viewport-3d");
-      const viewportGallery = document.getElementById("viewport-gallery");
-      const mode3dBtn = document.getElementById("mode-3d-btn");
-      const modeGalleryBtn = document.getElementById("mode-gallery-btn");
-      const stageActivePath = document.getElementById("stage-active-path");
-      const modelStatusBanner = document.getElementById("model-status-banner");
-      const modelStatusText = document.getElementById("model-status-text");
-
-      const galleryMainStage = document.getElementById("gallery-main-stage");
-      const galleryHeroImg = document.getElementById("gallery-hero-img");
-      const galleryShotCaption = document.getElementById("gallery-shot-caption");
-      const galleryStrip = document.getElementById("gallery-strip");
-      const toggleCheckerBtn = document.getElementById("toggle-checker-btn");
-
-      const controls3dGroup = document.getElementById("controls-3d-group");
-      const btnAutorotate = document.getElementById("btn-autorotate");
-      const btnResetCam = document.getElementById("btn-reset-cam");
-      const btnTriggerAr = document.getElementById("btn-trigger-ar");
-      const arHandoffDrawer = document.getElementById("ar-handoff-drawer");
-      const directGlbLink = document.getElementById("direct-glb-link");
-      const directUsdzLink = document.getElementById("direct-usdz-link");
-
-      const inspSlug = document.getElementById("insp-slug");
-      const inspBudgetBadge = document.getElementById("insp-budget-badge");
-      const inspTitle = document.getElementById("insp-title");
-      const inspDesc = document.getElementById("insp-desc");
-      const telemetrySourceTag = document.getElementById("telemetry-source-tag");
-      const specGlb = document.getElementById("spec-glb");
-      const specUsdz = document.getElementById("spec-usdz");
-      const specTris = document.getElementById("spec-tris");
-      const specDims = document.getElementById("spec-dims");
-      const specGround = document.getElementById("spec-ground");
-      const inspMaterials = document.getElementById("insp-materials");
-      const inspPaths = document.getElementById("insp-paths");
-      const matrixBody = document.getElementById("telemetry-matrix-body");
-
-      /**
-       * Build a clean architectural SVG placeholder data URI if local PNG renders haven't been generated yet.
-       */
-      function buildArchitecturalPlaceholderSvg(title, relPath) {
-        const safeTitle = String(title).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const safePath = String(relPath).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">' +
-          '<rect width="800" height="800" fill="#F3F2EE"/>' +
-          '<rect x="48" y="48" width="704" height="704" fill="none" stroke="#C6C3B8" stroke-width="1.5"/>' +
-          '<line x1="48" y1="400" x2="752" y2="400" stroke="#DFDDD4" stroke-width="1" stroke-dasharray="6 6"/>' +
-          '<line x1="400" y1="48" x2="400" y2="752" stroke="#DFDDD4" stroke-width="1" stroke-dasharray="6 6"/>' +
-          '<polygon points="400,210 535,288 535,475 400,553 265,475 265,288" fill="#FAFAF8" stroke="#141413" stroke-width="2"/>' +
-          '<polyline points="265,288 400,366 535,288" fill="none" stroke="#141413" stroke-width="1.5"/>' +
-          '<line x1="400" y1="366" x2="400" y2="553" stroke="#141413" stroke-width="1.5"/>' +
-          '<text x="400" y="625" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="600" fill="#141413">' +
-          safeTitle +
-          "</text>" +
-          '<text x="400" y="658" text-anchor="middle" font-family="monospace" font-size="15" fill="#575651">' +
-          safePath +
-          "</text>" +
-          "</svg>";
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      function bindQuietImageGuard(imgEl) {
+        imgEl.addEventListener("load", function () {
+          imgEl.classList.remove("is-empty");
+        });
+        imgEl.addEventListener("error", function () {
+          imgEl.classList.add("is-empty");
+        });
       }
 
-      function attachImageFallback(imgEl, label, relPath) {
-        imgEl.onerror = function () {
-          imgEl.onerror = null;
-          imgEl.src = buildArchitecturalPlaceholderSvg(label, relPath);
-        };
-      }
+      [stillImg, plateHeroImg, plateDetailImg, plateFrontImg].forEach(bindQuietImageGuard);
 
-      function formatMb(val) {
+      function formatDecimal(val, digits) {
         const num = Number(val);
-        if (!Number.isFinite(num) || num <= 0) return "—";
-        return num.toFixed(2) + " MB";
+        return Number.isFinite(num) ? num.toFixed(digits) : "0.0";
       }
 
-      function formatTris(val) {
-        const num = Math.round(Number(val));
-        if (!Number.isFinite(num) || num <= 0) return "—";
-        return num.toLocaleString("en-US");
+      function renderTextMetadata(slug) {
+        const item = EDITION[slug];
+        if (!item) return;
+
+        colophonEdition.textContent = "No. " + item.index + " of 3";
+        colophonSpec.textContent =
+          formatDecimal(item.glbMb, 2) + " MB, " + formatDecimal(item.heightCm, 1) + " cm tall";
+
+        placardTitle.textContent = item.placardTitle;
+        placardMaterials.textContent = item.materials;
+        placardEdition.textContent =
+          "Edition file: " +
+          formatDecimal(item.heightCm, 1) +
+          " by " +
+          formatDecimal(item.widthCm, 1) +
+          " cm physical scale, " +
+          formatDecimal(item.glbMb, 2) +
+          " MB GLB and " +
+          formatDecimal(item.usdzMb, 2) +
+          " MB USDZ.";
       }
 
-      function formatDimsCm(dimsArr) {
-        if (!Array.isArray(dimsArr) || dimsArr.length < 3) return "—";
-        return (
-          Number(dimsArr[0]).toFixed(1) +
-          " × " +
-          Number(dimsArr[1]).toFixed(1) +
-          " × " +
-          Number(dimsArr[2]).toFixed(1) +
-          " cm"
-        );
+      function selectObject(slug) {
+        const item = EDITION[slug];
+        if (!item) return;
+        currentSlug = slug;
+
+        pickButtons.forEach(function (btn) {
+          btn.setAttribute("aria-selected", btn.dataset.slug === slug ? "true" : "false");
+        });
+
+        const glbPath = "./assets/" + slug + ".glb";
+        const usdzPath = "./assets/" + slug + ".usdz";
+        const heroStill = "./assets/" + slug + "_hero_45.png";
+        const detailStill = "./assets/" + slug + "_detail_top.png";
+        const frontStill = "./assets/" + slug + "_front_clean.png";
+
+        viewer.setAttribute("src", glbPath);
+        viewer.setAttribute("ios-src", usdzPath);
+        viewer.setAttribute("poster", heroStill);
+        viewer.setAttribute("alt", item.shortName + " in interactive 3D");
+        viewer.setAttribute("camera-orbit", item.orbit);
+
+        linkPlaceAr.setAttribute("href", usdzPath);
+
+        stillImg.src = heroStill;
+        stillImg.alt = item.shortName + " studio photograph";
+
+        plateHeroImg.src = heroStill;
+        plateHeroImg.alt = "Three quarter studio photograph of " + item.shortName;
+
+        plateDetailImg.src = detailStill;
+        plateDetailImg.alt = "Top collar detail study of " + item.shortName;
+
+        plateFrontImg.src = frontStill;
+        plateFrontImg.alt = "Front elevation photograph of " + item.shortName;
+
+        renderTextMetadata(slug);
       }
 
-      function getAssetPaths(slug) {
-        return {
-          glb: "./assets/" + slug + ".glb",
-          usdz: "./assets/" + slug + ".usdz",
-          poster: "./assets/" + slug + "_hero_45.png",
-          shots: STUDIO_SHOTS.map(function (s) {
-            return {
-              suffix: s.suffix,
-              label: s.label,
-              shortLabel: s.shortLabel,
-              isCutout: s.isCutout,
-              path: "./assets/" + slug + "_" + s.suffix + ".png"
-            };
-          })
-        };
+      function setStageMode(mode) {
+        currentView = mode === "still" ? "still" : "3d";
+        const show3d = currentView === "3d";
+
+        btnMode3d.setAttribute("aria-pressed", show3d ? "true" : "false");
+        btnModeStill.setAttribute("aria-pressed", show3d ? "false" : "true");
+
+        viewer.hidden = !show3d;
+        stillWrap.hidden = show3d;
       }
 
-      function updateGalleryView() {
-        const item = CATALOG[activeSlug];
-        const paths = getAssetPaths(activeSlug);
-        const activeShot = paths.shots[activeShotIndex] || paths.shots[0];
+      function ingestRecord(slug, rec) {
+        const item = EDITION[slug];
+        if (!item || !rec || typeof rec !== "object") return false;
 
-        galleryHeroImg.alt = item.name + " — " + activeShot.label;
-        attachImageFallback(galleryHeroImg, item.name + " (" + activeShot.shortLabel + ")", activeShot.path);
-        galleryHeroImg.src = activeShot.path;
-
-        galleryShotCaption.textContent = activeShot.label + " — " + activeShot.path;
-        if (activeMode === "gallery") {
-          stageActivePath.textContent = activeShot.path;
+        if (Number.isFinite(Number(rec.glb_mb)) && Number(rec.glb_mb) > 0) {
+          item.glbMb = Number(rec.glb_mb);
+        } else if (Number.isFinite(Number(rec.glb_bytes)) && Number(rec.glb_bytes) > 0) {
+          item.glbMb = Number(rec.glb_bytes) / (1024 * 1024);
         }
 
-        const useChecker = checkerOverride !== null ? checkerOverride : activeShot.isCutout;
-        galleryMainStage.classList.toggle("checker-bg", useChecker);
-        toggleCheckerBtn.setAttribute("aria-pressed", String(useChecker));
-        toggleCheckerBtn.textContent = useChecker ? "Alpha Grid: On" : "Alpha Grid: Off";
+        if (Number.isFinite(Number(rec.usdz_mb)) && Number(rec.usdz_mb) > 0) {
+          item.usdzMb = Number(rec.usdz_mb);
+        } else if (Number.isFinite(Number(rec.usdz_bytes)) && Number(rec.usdz_bytes) > 0) {
+          item.usdzMb = Number(rec.usdz_bytes) / (1024 * 1024);
+        }
 
-        const thumbButtons = galleryStrip.querySelectorAll(".thumb-btn");
-        thumbButtons.forEach(function (btn, idx) {
-          btn.setAttribute("aria-current", idx === activeShotIndex ? "true" : "false");
-        });
-      }
-
-      function rebuildGalleryThumbnails() {
-        const item = CATALOG[activeSlug];
-        const paths = getAssetPaths(activeSlug);
-        galleryStrip.innerHTML = "";
-
-        paths.shots.forEach(function (shot, idx) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "thumb-btn";
-          btn.setAttribute("aria-current", idx === activeShotIndex ? "true" : "false");
-          btn.setAttribute("aria-label", "View " + shot.label);
-
-          const wrap = document.createElement("div");
-          wrap.className = "thumb-img-wrap";
-
-          const img = document.createElement("img");
-          img.alt = item.name + " " + shot.shortLabel;
-          attachImageFallback(img, shot.shortLabel, shot.path);
-          img.src = shot.path;
-          wrap.appendChild(img);
-
-          const lbl = document.createElement("span");
-          lbl.className = "thumb-label";
-          lbl.textContent = shot.shortLabel;
-
-          btn.appendChild(wrap);
-          btn.appendChild(lbl);
-
-          btn.addEventListener("click", function () {
-            activeShotIndex = idx;
-            checkerOverride = null;
-            updateGalleryView();
-          });
-
-          galleryStrip.appendChild(btn);
-        });
-      }
-
-      function updateInspectorAndTable() {
-        const item = CATALOG[activeSlug];
-        const m = item.metrics;
-        const paths = getAssetPaths(activeSlug);
-        const withinBudget = Number(m.glb_mb) <= 1.8;
-
-        inspSlug.textContent = item.slug;
-        inspBudgetBadge.textContent = withinBudget ? "PASS • < 1.80 MB" : "REVIEW • > 1.80 MB";
-        inspTitle.textContent = item.name;
-        inspDesc.textContent = item.description;
-
-        telemetrySourceTag.textContent = telemetryIsLive
-          ? "Live: showcase_metrics.json"
-          : "Verified Baseline Specs";
-
-        specGlb.textContent = formatMb(m.glb_mb);
-        specUsdz.textContent = formatMb(m.usdz_mb);
-        specTris.textContent = formatTris(m.triangles);
-        specDims.textContent = formatDimsCm(m.dims_cm);
-        specGround.textContent =
-          "Z-Min: " + Number(m.min_z_m || 0).toFixed(4) + " m (Grounded)";
-
-        inspMaterials.innerHTML = "";
-        item.materials.forEach(function (matText) {
-          const li = document.createElement("li");
-          li.textContent = matText;
-          inspMaterials.appendChild(li);
-        });
-
-        inspPaths.innerHTML = "";
-        [paths.glb, paths.usdz, paths.poster].forEach(function (p) {
-          const li = document.createElement("li");
-          li.textContent = p;
-          inspPaths.appendChild(li);
-        });
-
-        // Rebuild full 3-SKU matrix table
-        matrixBody.innerHTML = "";
-        SLUG_ORDER.forEach(function (slug) {
-          const rowItem = CATALOG[slug];
-          const rm = rowItem.metrics;
-          const ok = Number(rm.glb_mb) <= 1.8;
-
-          const tr = document.createElement("tr");
-          if (slug === activeSlug) {
-            tr.className = "active-row";
+        if (rec.dimensions_cm && typeof rec.dimensions_cm === "object") {
+          if (!Array.isArray(rec.dimensions_cm)) {
+            if (Number.isFinite(Number(rec.dimensions_cm.height))) {
+              item.heightCm = Number(rec.dimensions_cm.height);
+            }
+            if (Number.isFinite(Number(rec.dimensions_cm.width))) {
+              item.widthCm = Number(rec.dimensions_cm.width);
+            }
+          } else if (rec.dimensions_cm.length >= 3) {
+            if (Number.isFinite(Number(rec.dimensions_cm[0]))) {
+              item.widthCm = Number(rec.dimensions_cm[0]);
+            }
+            if (Number.isFinite(Number(rec.dimensions_cm[2]))) {
+              item.heightCm = Number(rec.dimensions_cm[2]);
+            }
           }
-
-          const cells = [
-            { text: rowItem.slug, cls: "mono-num" },
-            { text: rowItem.name, cls: "" },
-            { text: formatMb(rm.glb_mb), cls: "mono-num" },
-            { text: ok ? "PASS (< 1.80 MB)" : "EXCEEDS", cls: "mono-num" },
-            { text: formatMb(rm.usdz_mb), cls: "mono-num" },
-            { text: formatTris(rm.triangles), cls: "mono-num" },
-            { text: formatDimsCm(rm.dims_cm), cls: "mono-num" }
-          ];
-
-          cells.forEach(function (c) {
-            const td = document.createElement("td");
-            if (c.cls) td.className = c.cls;
-            td.textContent = c.text;
-            tr.appendChild(td);
-          });
-
-          tr.style.cursor = "pointer";
-          tr.title = "Click to inspect " + rowItem.name;
-          tr.addEventListener("click", function () {
-            selectSku(slug);
-          });
-
-          matrixBody.appendChild(tr);
-        });
-      }
-
-      function selectSku(slug) {
-        if (!CATALOG[slug]) return;
-        activeSlug = slug;
-        activeShotIndex = 0;
-        checkerOverride = null;
-
-        // Update tab aria-selected states
-        document.querySelectorAll(".sku-tab").forEach(function (tab) {
-          tab.setAttribute("aria-selected", tab.dataset.slug === slug ? "true" : "false");
-        });
-
-        const item = CATALOG[slug];
-        const paths = getAssetPaths(slug);
-
-        // Update model-viewer attributes
-        modelStatusBanner.hidden = true;
-        viewer.setAttribute("src", paths.glb);
-        viewer.setAttribute("ios-src", paths.usdz);
-        viewer.setAttribute("poster", paths.poster);
-        viewer.setAttribute("alt", item.name + " — Interactive 3D and WebAR model");
-        viewer.setAttribute("camera-orbit", item.cameraOrbit);
-
-        directGlbLink.href = paths.glb;
-        directUsdzLink.href = paths.usdz;
-
-        stageActivePath.textContent = activeMode === "3d" ? paths.glb : paths.shots[0].path;
-
-        rebuildGalleryThumbnails();
-        updateGalleryView();
-        updateInspectorAndTable();
-      }
-
-      function setMode(mode) {
-        activeMode = mode === "gallery" ? "gallery" : "3d";
-        const is3d = activeMode === "3d";
-
-        mode3dBtn.setAttribute("aria-pressed", String(is3d));
-        modeGalleryBtn.setAttribute("aria-pressed", String(!is3d));
-
-        viewport3d.hidden = !is3d;
-        viewportGallery.hidden = is3d;
-        controls3dGroup.style.display = is3d ? "flex" : "none";
-
-        const paths = getAssetPaths(activeSlug);
-        stageActivePath.textContent = is3d
-          ? paths.glb
-          : (paths.shots[activeShotIndex] || paths.shots[0]).path;
-
-        if (!is3d) {
-          updateGalleryView();
+        } else if (Number.isFinite(Number(rec.height_cm))) {
+          item.heightCm = Number(rec.height_cm);
+          if (Number.isFinite(Number(rec.width_cm))) {
+            item.widthCm = Number(rec.width_cm);
+          }
         }
-      }
-
-      /**
-       * Parse flexible JSON schemas from ./assets/showcase_metrics.json
-       */
-      function ingestMetricsRecord(slug, rec) {
-        if (!CATALOG[slug] || !rec || typeof rec !== "object") return false;
-        const target = CATALOG[slug].metrics;
-
-        // GLB size in MB
-        if (rec.glb_mb !== undefined) target.glb_mb = Number(rec.glb_mb);
-        else if (rec.glb_size_mb !== undefined) target.glb_mb = Number(rec.glb_size_mb);
-        else if (rec.glb_bytes !== undefined) target.glb_mb = Number(rec.glb_bytes) / (1024 * 1024);
-
-        // USDZ size in MB
-        if (rec.usdz_mb !== undefined) target.usdz_mb = Number(rec.usdz_mb);
-        else if (rec.usdz_size_mb !== undefined) target.usdz_mb = Number(rec.usdz_size_mb);
-        else if (rec.usdz_bytes !== undefined) target.usdz_mb = Number(rec.usdz_bytes) / (1024 * 1024);
-
-        // Triangles
-        if (rec.triangles !== undefined) target.triangles = Number(rec.triangles);
-        else if (rec.tris !== undefined) target.triangles = Number(rec.tris);
-        else if (rec.tri_count !== undefined) target.triangles = Number(rec.tri_count);
-
-        // Dimensions (supports cm array, meter array, or width/depth/height keys)
-        if (Array.isArray(rec.dimensions_cm) && rec.dimensions_cm.length >= 3) {
-          target.dims_cm = rec.dimensions_cm.slice(0, 3).map(Number);
-        } else if (Array.isArray(rec.dims_cm) && rec.dims_cm.length >= 3) {
-          target.dims_cm = rec.dims_cm.slice(0, 3).map(Number);
-        } else if (Array.isArray(rec.dimensions_m) && rec.dimensions_m.length >= 3) {
-          target.dims_cm = rec.dimensions_m.slice(0, 3).map(function (v) { return Number(v) * 100; });
-        } else if (Array.isArray(rec.dims_m) && rec.dims_m.length >= 3) {
-          target.dims_cm = rec.dims_m.slice(0, 3).map(function (v) { return Number(v) * 100; });
-        } else if (rec.width_cm !== undefined && rec.height_cm !== undefined) {
-          target.dims_cm = [
-            Number(rec.width_cm),
-            Number(rec.depth_cm !== undefined ? rec.depth_cm : rec.width_cm),
-            Number(rec.height_cm)
-          ];
-        } else if (rec.width_m !== undefined && rec.height_m !== undefined) {
-          target.dims_cm = [
-            Number(rec.width_m) * 100,
-            Number(rec.depth_m !== undefined ? rec.depth_m : rec.width_m) * 100,
-            Number(rec.height_m) * 100
-          ];
-        }
-
-        if (rec.min_z !== undefined) target.min_z_m = Number(rec.min_z);
-        else if (rec.min_z_m !== undefined) target.min_z_m = Number(rec.min_z_m);
 
         return true;
       }
 
-      async function loadShowcaseMetrics() {
+      async function syncMetricsSilently() {
         try {
-          const res = await fetch("./assets/showcase_metrics.json", { cache: "no-store" });
-          if (!res.ok) return;
-          const data = await res.json();
-          let updatedAny = false;
+          const response = await fetch("./assets/showcase_metrics.json", { cache: "no-store" });
+          if (!response.ok) return;
+          const data = await response.json();
+          const source = data && typeof data.assets === "object" ? data.assets : data;
+          if (!source || typeof source !== "object") return;
 
-          if (Array.isArray(data)) {
-            data.forEach(function (entry) {
-              if (entry && entry.slug && ingestMetricsRecord(entry.slug, entry)) {
-                updatedAny = true;
+          let changed = false;
+          if (Array.isArray(source)) {
+            source.forEach(function (entry) {
+              if (entry && entry.slug && ingestRecord(entry.slug, entry)) {
+                changed = true;
               }
             });
-          } else if (data && typeof data === "object") {
-            const container =
-              data.assets && typeof data.assets === "object"
-                ? data.assets
-                : data.items && Array.isArray(data.items)
-                ? data.items
-                : data;
-
-            if (Array.isArray(container)) {
-              container.forEach(function (entry) {
-                if (entry && entry.slug && ingestMetricsRecord(entry.slug, entry)) {
-                  updatedAny = true;
-                }
-              });
-            } else {
-              SLUG_ORDER.forEach(function (slug) {
-                if (container[slug] && ingestMetricsRecord(slug, container[slug])) {
-                  updatedAny = true;
-                }
-              });
-            }
+          } else {
+            Object.keys(EDITION).forEach(function (slug) {
+              if (source[slug] && ingestRecord(slug, source[slug])) {
+                changed = true;
+              }
+            });
           }
 
-          if (updatedAny) {
-            telemetryIsLive = true;
-            updateInspectorAndTable();
+          if (changed) {
+            renderTextMetadata(currentSlug);
           }
         } catch (_err) {
-          // Graceful fallback to verified static baseline telemetry when opened via file:// or prior to JSON generation
+          // Silent fallback to calibrated static measurements
         }
       }
 
-      // Event Listeners: SKU Tabs
-      document.querySelectorAll(".sku-tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          selectSku(tab.dataset.slug);
+      pickButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectObject(btn.dataset.slug);
         });
       });
 
-      // Event Listeners: Mode Switcher
-      mode3dBtn.addEventListener("click", function () {
-        setMode("3d");
-      });
-      modeGalleryBtn.addEventListener("click", function () {
-        setMode("gallery");
+      btnMode3d.addEventListener("click", function () {
+        setStageMode("3d");
       });
 
-      // Event Listeners: Alpha Checkerboard Toggle in Gallery
-      toggleCheckerBtn.addEventListener("click", function () {
-        const currentlyOn = galleryMainStage.classList.contains("checker-bg");
-        checkerOverride = !currentlyOn;
-        updateGalleryView();
+      btnModeStill.addEventListener("click", function () {
+        setStageMode("still");
       });
 
-      // Event Listeners: 3D Stage Controls
-      btnAutorotate.addEventListener("click", function () {
-        autoRotateEnabled = !autoRotateEnabled;
-        if (autoRotateEnabled) {
-          viewer.setAttribute("auto-rotate", "");
-        } else {
-          viewer.removeAttribute("auto-rotate");
-        }
-        btnAutorotate.setAttribute("aria-pressed", String(autoRotateEnabled));
-        btnAutorotate.textContent = autoRotateEnabled ? "Auto-Rotate: On" : "Auto-Rotate: Off";
-      });
-
-      btnResetCam.addEventListener("click", function () {
-        const item = CATALOG[activeSlug];
-        viewer.cameraOrbit = item.cameraOrbit;
-        viewer.cameraTarget = "auto auto auto";
-        viewer.fieldOfView = "auto";
-        if (typeof viewer.jumpCameraToGoal === "function") {
-          viewer.jumpCameraToGoal();
-        }
-      });
-
-      btnTriggerAr.addEventListener("click", function () {
-        if (activeMode !== "3d") {
-          setMode("3d");
-        }
+      linkPlaceAr.addEventListener("click", function (event) {
         if (viewer && viewer.canActivateAR && typeof viewer.activateAR === "function") {
+          event.preventDefault();
+          setStageMode("3d");
           viewer.activateAR();
-        } else {
-          arHandoffDrawer.hidden = !arHandoffDrawer.hidden;
         }
       });
 
-      // Model-viewer load / missing local GLB feedback
-      viewer.addEventListener("load", function () {
-        modelStatusBanner.hidden = true;
-      });
-
-      viewer.addEventListener("error", function () {
-        const paths = getAssetPaths(activeSlug);
-        modelStatusText.textContent = "Local GLB pending at " + paths.glb;
-        modelStatusBanner.hidden = false;
-      });
-
-      // Initialize UI & fetch live JSON metrics
-      selectSku(activeSlug);
-      loadShowcaseMetrics();
+      renderTextMetadata(currentSlug);
+      syncMetricsSilently();
     })();
   </script>
 </body>
